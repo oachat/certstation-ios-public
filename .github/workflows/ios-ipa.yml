@@ -33,9 +33,22 @@ jobs:
           git push || echo "push failed"
 
   build:
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: 环境标记
+        run: |
+          mkdir -p artifacts
+          echo "macOS job started $(date -u) runner=$RUNNER_OS" > artifacts/runner.txt
+          uname -a >> artifacts/runner.txt
+          xcodebuild -version >> artifacts/runner.txt 2>&1 || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f artifacts/runner.txt
+          git commit -m "ci: runner [skip ci]" || true
+          git pull --rebase origin main || true
+          git push || true
 
       - name: 安装 XcodeGen
         run: brew install xcodegen
