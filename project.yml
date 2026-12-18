@@ -1,0 +1,68 @@
+name: CertStation
+options:
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Manual
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+
+targets:
+  CertUser:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      - path: Assets-User
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: cc.oatech.cer.user
+    info:
+      path: Config/User-Info.plist
+      properties:
+        CFBundleDisplayName: 优签证书
+        UILaunchScreen: { }
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        ITSAppUsesNonExemptEncryption: false
+        SiteURL: https://cer.oatech.cc
+
+  CertAdmin:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      - path: Assets-Admin
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: cc.oatech.cer.admin
+    info:
+      path: Config/Admin-Info.plist
+      properties:
+        CFBundleDisplayName: 优签后台
+        UILaunchScreen: { }
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        ITSAppUsesNonExemptEncryption: false
+        SiteURL: https://admin.cer.oatech.cc
