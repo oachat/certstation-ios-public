@@ -30,17 +30,21 @@ jobs:
       - name: 安装 XcodeGen
         run: brew install xcodegen
 
-      - name: 准备应用图标
-        run: |
-          set -euo pipefail
-          curl -fsSL --retry 3 -o Assets-User/Assets.xcassets/AppIcon.appiconset/AppIcon.png https://cer.oatech.cc/uploads/ios_icon_user.png
-          curl -fsSL --retry 3 -o Assets-Admin/Assets.xcassets/AppIcon.appiconset/AppIcon.png https://cer.oatech.cc/uploads/ios_icon_admin.png
-          file Assets-User/Assets.xcassets/AppIcon.appiconset/AppIcon.png Assets-Admin/Assets.xcassets/AppIcon.appiconset/AppIcon.png
-
       - name: 构建前台与后台 IPA
         run: |
           chmod +x build-ipa.sh
           ./build-ipa.sh 2>&1 | tee build.log
+
+      - name: 上传构建产物（Actions Artifact）
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: certstation-ios-ipas-1.1.2-build4
+          path: |
+            build/CertStation-User.ipa
+            build/CertStation-Admin.ipa
+          if-no-files-found: error
+          retention-days: 7
 
       - name: 提交未签名 IPA 产物
         if: success()
